@@ -252,9 +252,16 @@ namespace GeometryGym.Ifc
 				if (modelView.Contains("coordination"))
 					ModelView = ModelView.Ifc2x3Coordination;
 				else if (modelView.Contains("referenceview"))
-					ModelView = ModelView.Ifc4Reference;
+				{
+					if (mRelease < ReleaseVersion.IFC4X3)
+						ModelView = ModelView.Ifc4Reference;
+					else
+						ModelView = ModelView.IFC4X3Reference;
+				}
 				else if (modelView.Contains("designtransfer"))
 					ModelView = ModelView.Ifc4DesignTransfer;
+				else if (modelView.Contains("alignment-basedview"))
+					ModelView = ModelView.IFC4X3AlignmentBasedView;
 			}
 		}
 		public double Tolerance
