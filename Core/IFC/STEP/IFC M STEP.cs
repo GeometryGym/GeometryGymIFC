@@ -323,8 +323,8 @@ namespace GeometryGym.Ifc
 		{ 
 			return (release < ReleaseVersion.IFC4 ? "" : (string.IsNullOrEmpty(mName) ? "$," : "'" + ParserSTEP.Encode(mName) + "',") + 
 				(string.IsNullOrEmpty(mDescription) ? "$," : "'" + ParserSTEP.Encode(mDescription) + "',") +
-				ParserSTEP.ObjToLinkString(mMaterial) + "," + ParserSTEP.ObjToLinkString(mProfile) +
-				(mPriority == int.MinValue ? ",$" : (release < ReleaseVersion.IFC4A1 ? ParserSTEP.DoubleToString(mPriority / 100.0) : mPriority.ToString())) +
+				ParserSTEP.ObjToLinkString(mMaterial) + "," + ParserSTEP.ObjToLinkString(mProfile) + "," +
+				(mPriority == int.MinValue ? "$" : (release < ReleaseVersion.IFC4A1 ? ParserSTEP.DoubleToString(mPriority / 100.0) : mPriority.ToString())) +
 				(string.IsNullOrEmpty(mCategory) ? ",$" : ",'" + ParserSTEP.Encode(mCategory) + "'")); 
 		}
 		internal override void parse(string str, ref int pos, ReleaseVersion release, int len, ConcurrentDictionary<int,BaseClassIfc> dictionary)

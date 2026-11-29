@@ -269,12 +269,15 @@ namespace GeometryGym.Ifc
 			if (s.StartsWith("."))
 				Enum.TryParse<IfcStateEnum>(s.Substring(1, s.Length - 2), true, out mState);
 			s = ParserSTEP.StripField(str, ref pos, len).Replace(".", "");
-			if(!Enum.TryParse<IfcChangeActionEnum>(s.Substring(1, s.Length - 2), true, out mChangeAction))
+			if (s != "$")
 			{
-				if (s.EndsWith("ADDED"))
-					mChangeAction = IfcChangeActionEnum.ADDED;
-				else if (s.EndsWith("DELETED"))
-					mChangeAction = IfcChangeActionEnum.DELETED;
+				if (!Enum.TryParse<IfcChangeActionEnum>(s.Substring(1, s.Length - 2), true, out mChangeAction))
+				{
+					if (s.EndsWith("ADDED"))
+						mChangeAction = IfcChangeActionEnum.ADDED;
+					else if (s.EndsWith("DELETED"))
+						mChangeAction = IfcChangeActionEnum.DELETED;
+				}
 			}
 			mLastModifiedDate = ParserSTEP.StripInt(str, ref pos, len);
 			LastModifyingUser = dictionary[ParserSTEP.StripLink(str, ref pos, len)] as IfcPersonAndOrganization;
