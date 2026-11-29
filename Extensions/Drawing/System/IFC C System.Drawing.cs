@@ -32,7 +32,7 @@ namespace GeometryGym.Ifc
 		{
 			try
 			{
-				return System.Drawing.Color.FromArgb((int)(mRed * 255), (int)(mGreen * 255), (int)(mBlue * 255));
+				return System.Drawing.Color.FromArgb((int)Math.Round(mRed * 255), (int)Math.Round(mGreen * 255), (int)Math.Round(mBlue * 255));
 			}
 			catch { }
 			return System.Drawing.Color.Empty;
